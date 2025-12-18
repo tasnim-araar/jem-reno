@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "records": [
+    {
+      "filePath": "C:/Users/lenovo/Desktop/electricité/electricité (2)/electricité/electricité/src/main/java/com/example/electricite/Config/SecurityConfig.java",
+      "timestamp": 1764448782361,
+      "startOffset": 811,
+      "endOffset": 1913,
+      "codeContent": ".cors(cors -\u003e cors.configurationSource(corsConfigurationSource()))\n            .csrf(csrf -\u003e csrf.disable())\n            .authorizeHttpRequests(auth -\u003e auth\n                .requestMatchers(\"/api/admin/**\", \"/admin/**\").authenticated() // Admin protégés\n                .anyRequest().permitAll() // Tout le reste accessible\n            )\n            .httpBasic(); // Auth HTTP Basic\n\n        return http.build();\n    }\n\n    @Bean\n    public CorsConfigurationSource corsConfigurationSource() {\n        CorsConfiguration configuration \u003d new CorsConfiguration();\n\n        // Origine exacte du front React\n        configuration.setAllowedOriginPatterns(List.of(\"http://localhost:5173\"));\n        \n        // Méthodes autorisées, y compris OPTIONS pour le préflight\n        configuration.setAllowedMethods(Arrays.asList(\"GET\", \"POST\", \"PUT\", \"DELETE\", \"OPTIONS\"));\n        \n        // Autoriser tous les headers\n        configuration.setAllowedHeaders(List.of(\"*\"));\n        \n        // Permet l’envoi des cookies et Authorization\n        configuration.setAllowCredentials(true);\n\n        // Exposer certain",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 28
+    }
+  ],
+  "toolStats": {
+    "AI Assistant": {
+      "usageCount": 1,
+      "totalLines": 28
+    }
+  }
+}
