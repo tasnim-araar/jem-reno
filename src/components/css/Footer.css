@@ -1,0 +1,96 @@
+/* src/components/Footer.css */
+
+footer {
+  background-color: #0a2e5a;
+  color: white;
+  padding: 40px 5%;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer .decorative-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #d4af37, #0a2e5a);
+}
+
+footer .footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+footer .socials {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+footer .socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: #d4af37;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+footer .socials a:hover {
+  background-color: #d4af37;
+  color: #0a2e5a;
+}
+
+footer .copyright p {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+footer .copyright p:last-child {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer .socials {
+    gap: 15px;
+  }
+
+  footer .socials a {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+
+  footer .copyright p {
+    font-size: 0.85rem;
+  }
+
+  footer .copyright p:last-child {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 30px 5%;
+  }
+
+  footer .socials {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

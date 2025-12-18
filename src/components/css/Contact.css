@@ -1,0 +1,215 @@
+/* src/components/Contact.css */
+
+#contact {
+  padding: 80px 20px;
+  background: linear-gradient(rgba(10,46,90,0.9), rgba(10,46,90,0.9));
+  color: white;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#contact .contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+/* -------- CADRE BLEU + TEXTE CENTRÉ -------- */
+#contact .contact-info {
+  flex: 1;
+  min-width: 300px;
+  background-color: #0a2e5a;
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;           /* CENTRAGE DU TEXTE */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+#contact .contact-info div {
+  text-align: center;           /* CENTRAGE DES BLOCS INTERNES */
+}
+
+#contact .contact-form {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* ---------- TITRES ---------- */
+
+#contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+#contact h2 span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);  /* Ligne dorée centrée */
+  width: 80px;
+  height: 4px;
+  background-color: #d4af37;
+}
+
+#contact h3 {
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+
+/* ---------- TEXTE ---------- */
+
+#contact p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+}
+
+/* ---------- FORMULAIRE ---------- */
+
+#contact .form-container {
+  background-color: white;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  color: #333;
+  border: 1px solid #e1e5eb;
+}
+
+#contact .form-container h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  color: #0a2e5a;
+  font-weight: 600;
+}
+
+#contact .form-container input,
+#contact .form-container select,
+#contact .form-container textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#contact .form-container select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a2e5a'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+#contact .form-container button {
+  background-color: #d4af37;
+  color: #0a2e5a;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.1rem;
+  width: 100%;
+  max-width: 300px;
+  transition: all 0.3s;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ---------- ERREURS / NOTIFS ---------- */
+
+#contact .error-message {
+  background-color: #fff5f5;
+  color: #e53e3e;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid #fc8181;
+  font-size: 1.1rem;
+}
+
+.success-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  animation: popupAnimation 0.4s ease-out forwards;
+}
+
+.success-popup .status {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.success-popup .status span {
+  font-size: 24px;
+}
+
+.success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* ---------- Animation ---------- */
+
+@keyframes popupAnimation {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.05); }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  #contact .contact-grid {
+    flex-direction: column;
+  }
+
+  .success-popup {
+    width: 95%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #contact h2 {
+    font-size: 2rem;
+  }
+
+  #contact .form-container h3 {
+    font-size: 1.5rem;
+  }
+
+  #contact p, #contact label {
+    font-size: 0.95rem;
+  }
+
+  #contact .form-container button {
+    font-size: 1rem;
+  }
+}

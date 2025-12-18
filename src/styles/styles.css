@@ -1,0 +1,8 @@
+@media (max-width: 768px) {
+  .maClasseResponsive {
+    background-color: lightgray;
+    font-size: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+}
